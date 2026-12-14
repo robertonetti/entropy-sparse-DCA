@@ -1,37 +1,16 @@
-# Ignora tutto
-*
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
 
-# Ma permetti le directory (necessario per tracciare file .zip nelle sottodirectory)
-!*/
-
-# Cartelle locali di lavoro, fuori dal repository
-/data_analysis_old_repo/
-/data_analysis_old/
-/sample_per_rama/
-/steering/
-
-# Permetti i file .zip, i notebook e i file di licenza
-!*.zip
-!*.ipynb
-!/LICENSE
-
-# Permetti i dati sperimentali
-!data/experiment/**
-
-# Reproducibility package: codice, figure e risultati
-!/data_analysis/**/*.py
-!/data_analysis/**/*.md
-!/data_analysis/figures/**/*.pdf
-!/data_analysis/figures/**/*.png
-!/data_analysis/results/**/*.csv
-!/data_analysis/results/**/*.json
-
-# Dati del package: su GitHub vanno gli archivi zip di data_analysis/data/archives/
-# (tracciati con git-lfs dalla regola *.zip qui sopra), non le cartelle scompattate
-# ne' le cache, che si rigenerano scompattando gli archivi.
-/data_analysis/data/natural_msa/
-/data_analysis/data/entropy_arrays/
-/data_analysis/data/leave_one_out/
-/data_analysis/data/generated_samples/
-/data_analysis/data/transformer/
-/data_analysis/data/cache/
+/data/archives/
+/data/cache/
+/data/entropy_arrays/
+/data/generated_samples/
+/data/leave_one_out/
+/data/models/
+/data/transformer/
+/figures/intermediate/
+/figures/alternate_classification/
+/results/alternate_classification/

@@ -1,0 +1,7 @@
+architecture,protocol,n_params,stop_epoch,checkpoint_epoch,cij_pearson,entropy_nats,entropy_96_positions_nats,train_loss,learning_rate,checkpoint
+GPT-E64-H4-L4,Validation-loss stop,202112,500,500,0.7097,144.15,144.66,1.4573,0.001,CM_130530_MC_GPT_Rew_L4_H4_E64/CM_130530_MC_GPT_Rew_iter500.pt
+GPT-E64-H4-L4,Cij Pearson stop,202112,4000,4000,0.8079,87.61,87.7,0.8066,0.001,CM_130530_MC_GPT_Rew_Pearson_L4_H4_E64/CM_130530_MC_GPT_Rew_Pearson_iter4000.pt
+GPT-E128-H4-L4,Validation-loss stop,797440,220,220,0.6627,151.29,152.4,1.4996,0.001,CM_130530_MC_GPT_Rew_L4_H4_E128/CM_130530_MC_GPT_Rew_iter220.pt
+GPT-E128-H4-L4,Cij Pearson stop,797440,1600,1600,0.9412,29.37,29.11,0.2894,0.001,CM_130530_MC_GPT_Rew_Pearson_L4_H4_E128/CM_130530_MC_GPT_Rew_Pearson_iter1600.pt
+GPT-E128-H8-L6,Validation-loss stop,1192960,180,180,0.7088,143.61,144.63,1.4224,0.001,CM_130530_MC_GPT_Rew_L6_H8_E128/CM_130530_MC_GPT_Rew_iter180.pt
+GPT-E128-H8-L6,Cij Pearson stop,1192960,900,900,0.9427,24.96,24.69,0.2332,0.001,CM_130530_MC_GPT_Rew_Pearson_L6_H8_E128/CM_130530_MC_GPT_Rew_Pearson_iter900.pt
