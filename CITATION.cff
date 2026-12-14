@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this release."
+title: "Expanding functional protein sequence space using high entropy generative models"
+type: software
+authors:
+  - family-names: Netti
+    given-names: Roberto
+  - family-names: Hinds
+    given-names: Emily
+  - family-names: Calvanese
+    given-names: Francesco
+  - family-names: Ranganathan
+    given-names: Rama
+  - family-names: Weigt
+    given-names: Martin
+  - family-names: Zamponi
+    given-names: Francesco
+version: 2.0.0
+license: MIT
+repository-code: "https://github.com/robertonetti/entropy-sparse-DCA"

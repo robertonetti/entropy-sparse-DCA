@@ -1,0 +1,7 @@
+architecture,protocol,n_params,stop_epoch,cij_pearson,entropy_nats,train_loss,learning_rate
+GPT-E64-H4-L4,Validation-loss stop,"202,112",500,0.710,144.89,1.4573,0.001
+GPT-E64-H4-L4,Cij Pearson stop,"202,112","4,000",0.806,87.43,0.8066,0.001
+GPT-E128-H4-L4,Validation-loss stop,"797,440",220,0.663,152.70,1.4996,0.001
+GPT-E128-H4-L4,Cij Pearson stop,"797,440","1,600",0.943,29.53,0.2894,0.001
+GPT-E128-H8-L6,Validation-loss stop,"1,192,960",180,0.712,145.05,1.4224,0.001
+GPT-E128-H8-L6,Cij Pearson stop,"1,192,960",900,0.942,24.74,0.2332,0.001
