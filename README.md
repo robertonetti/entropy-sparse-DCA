@@ -32,19 +32,19 @@ to compare the figures and the table exports directly with those in the paper.
 
 The energy ranks in Figure 4C were verified against the saved two-million-sequence
 equilibrium sample for each model, restricted to the matching divergence bin.
-At a 25% rank cutoff, Figure 4D gives 147/172 and 59/60 functional designs for
-meDCA, and 34/183 and 1/44 for eaDCA, in the 20–25% and 40–45% bins,
+At a 25% rank cutoff, Figure 4D gives 156/172 and 59/60 functional designs for
+meDCA, and 44/183 and 1/44 for eaDCA, in the 20–25% and 40–45% bins,
 respectively. The Figure S7 log records mixing times of 961, 3,157, 5,631 and
 83,292 for meDCA, edDCA, eaDCA and bmDCA, respectively.
 
 ## Restore large inputs and regenerate figures
 
-Use the version-matched `entropy-sparse-dca-data-v2.0.0.zip` from the archived
+Use the version-matched `entropy-sparse-dca-data-v2.0.1.zip` from the archived
 release. Verify it against the release's accompanying `SHA256SUMS`, then unpack
 it into the repository root:
 
 ```sh
-unzip -n /path/to/entropy-sparse-dca-data-v2.0.0.zip -d .
+unzip -n /path/to/entropy-sparse-dca-data-v2.0.1.zip -d .
 python3 -m pip install -r requirements.txt
 python3 scripts/build_revised_figures.py --render
 ```
@@ -85,9 +85,10 @@ and randomized PCA can vary between runs.
   rates agree between the paper and the saved inference. A separate set of
   samples gives slightly different entropy and correlation estimates. The
   table CSV preserves the values reported in the paper.
-- **Figure 3B.** The plotted series applies the decile correction to the stored
-  per-bin entropies. The result JSON also records a separate calculation
-  from the equilibrium arrays. The functional fraction comes from the
+- **Figure 3B.** The plotted series recomputes per-bin entropy from the equilibrium
+  arrays. Figures 3B and 4 use bins open at the lower endpoint and closed
+  at the upper endpoint. Figure 3B includes all samples at or below the
+  empirical decile energy threshold and uses their observed probability mass. The functional fraction comes from the
   experimentally tested pool, while the decile volume comes from the
   equilibrium sample.
 - **Upstream experiments and training.** This release starts from processed

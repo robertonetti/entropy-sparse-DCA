@@ -1438,10 +1438,10 @@ from entropy_decile_correction import (
 
 decile_correction_results = compute_corrected_entropies(get_sample_energies_and_distances())
 
-S_meDCA_interval_corrected = decile_correction_results["meDCA"]["S_bin_10"]
-S_edDCA_interval_corrected = decile_correction_results["edDCA"]["S_bin_10"]
-S_bmDCA_interval_corrected = decile_correction_results["bmDCA"]["S_bin_10"]
-S_eaDCA_interval_corrected = decile_correction_results["eaDCA"]["S_bin_10"]
+S_meDCA_interval_corrected = decile_correction_results["meDCA"]["S_bin_scratch_10"]
+S_edDCA_interval_corrected = decile_correction_results["edDCA"]["S_bin_scratch_10"]
+S_bmDCA_interval_corrected = decile_correction_results["bmDCA"]["S_bin_scratch_10"]
+S_eaDCA_interval_corrected = decile_correction_results["eaDCA"]["S_bin_scratch_10"]
 
 # %% [markdown]
 # ## Combined Summary Figure

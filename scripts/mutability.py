@@ -184,17 +184,6 @@ print("Natural MSA loaded successfully!")
 # ==============================================================================
 
 # Load sequence weights (typically computed based on sequence identity)
-weights = torch.from_numpy(np.loadtxt(weights_path)).float()
-print(f"Weights shape: {weights.shape}")
-
-# Sample indices according to the weight distribution
-# This ensures that representative sequences are selected for CDE analysis
-num_samples = 1000
-probs = weights / weights.sum()  # Normalize to probability distribution
-sampled_indices = torch.multinomial(probs, num_samples=num_samples, replacement=True)
-
-print(f"Sampled {num_samples} indices according to sequence weights")
-print(f"Sampled indices shape: {sampled_indices.shape}")
 
 # %% [markdown]
 # ## Load DCA Models
@@ -404,13 +393,13 @@ print("="*60)
 order = ['eaDCA', 'bmDCA', 'edDCA', 'meDCA']
 
 # Extract sampled CDE mean values for each model
-sampled_cde_means = [CDE_mean_results[name].cpu().numpy()[sampled_indices] for name in order]
+cde_means = [CDE_mean_results[name].cpu().numpy() for name in order]
 model_names = order
 
 # Create violin plot
 plt.figure(figsize=(10, 6))
 sns.violinplot(
-    data=sampled_cde_means, 
+    data=cde_means,
     inner="box",  # Show box plot inside violin
     palette=[colors[name] for name in model_names]
 )
@@ -435,7 +424,7 @@ print("\n" + "="*60)
 print("SUMMARY STATISTICS - ALL MODELS")
 print("="*60)
 for name in order:
-    values = CDE_mean_results[name].cpu().numpy()[sampled_indices]
+    values = CDE_mean_results[name].cpu().numpy()
     print(f"\n{name}:")
     print(f"  Mean ± Std: {values.mean():.4f} ± {values.std():.4f}")
     print(f"  Range: [{values.min():.4f}, {values.max():.4f}]")
@@ -458,13 +447,13 @@ for name in order:
 order = ['eaDCA', 'meDCA']
 
 # Extract sampled CDE mean values for selected models
-sampled_cde_means = [CDE_mean_results[name].cpu().numpy()[sampled_indices] for name in order]
+cde_means = [CDE_mean_results[name].cpu().numpy() for name in order]
 model_names = order
 
 # Create violin plot
 plt.figure(figsize=(10, 6))
 sns.violinplot(
-    data=sampled_cde_means, 
+    data=cde_means,
     inner="box",  # Show box plot inside violin
     palette=[colors[name] for name in model_names]
 )
@@ -489,7 +478,7 @@ print("\n" + "="*60)
 print("SUMMARY STATISTICS - eaDCA vs meDCA")
 print("="*60)
 for name in order:
-    values = CDE_mean_results[name].cpu().numpy()[sampled_indices]
+    values = CDE_mean_results[name].cpu().numpy()
     print(f"\n{name}:")
     print(f"  Mean ± Std: {values.mean():.4f} ± {values.std():.4f}")
     print(f"  Range: [{values.min():.4f}, {values.max():.4f}]")

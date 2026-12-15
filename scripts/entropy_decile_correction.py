@@ -231,18 +231,18 @@ def decile_correction(energies: np.ndarray, fraction: float = DECILE) -> float:
     Entropy change obtained by restricting a Boltzmann distribution, sampled by
     `energies`, to its lowest-energy fraction `fraction`:
 
-        Delta = -(<E> - <E>_low) + log(fraction)      (always negative)
+        Delta = -(<E> - <E>_low) + log(selected mass)
 
     so that S_low = S + Delta.
     """
     threshold = np.quantile(energies, fraction)
     low_energies = energies[energies <= threshold]
-    return -(energies.mean() - low_energies.mean()) + np.log(fraction)
+    return -(energies.mean() - low_energies.mean()) + np.log(low_energies.size / energies.size)
 
 
 def bin_masks(divergence: np.ndarray) -> list:
     """Boolean masks selecting the sample sequences that fall in each divergence bin."""
-    return [(divergence >= lo) & (divergence < hi) for lo, hi in INTERVALS]
+    return [(divergence > lo) & (divergence <= hi) for lo, hi in INTERVALS]
 
 
 def compute_corrected_entropies(samples: dict) -> dict:
@@ -471,7 +471,7 @@ def print_and_save_summary(results: dict):
         r = results[m]
         print(f"\n{m}")
         for i, (lo, hi) in enumerate(INTERVALS):
-            print(f"  [{lo:.2f}-{hi:.2f}) n={r['n_bin'][i]:>7d}  S_B={r['S_bin'][i]:7.2f}  "
+            print(f"  ({lo:.2f}-{hi:.2f}] n={r['n_bin'][i]:>7d}  S_B={r['S_bin'][i]:7.2f}  "
                   f"scratch={r['S_bin_scratch'][i]:7.2f}  delta={r['delta_bin'][i]:6.2f}  "
                   f"S_B,10={r['S_bin_10'][i]:7.2f}")
 

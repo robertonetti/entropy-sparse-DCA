@@ -633,7 +633,7 @@ sample_sorted, n_bin = {}, {}
 for m in ORDER:
     d = cache[f"div_{m}"]
     for b, (lo, hi) in BINS.items():
-        sample_sorted[(m, b)] = np.sort(cache[f"E_{m}"][(d > lo) & (d < hi)])
+        sample_sorted[(m, b)] = np.sort(cache[f"E_{m}"][(d > lo) & (d <= hi)])
         n_bin[(m, b)] = len(sample_sorted[(m, b)])
 print("\nbin-restricted sample sizes (out of 2,000,000 per model):")
 print(pd.Series(n_bin).unstack().to_string())

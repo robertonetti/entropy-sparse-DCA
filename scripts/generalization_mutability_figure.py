@@ -93,12 +93,12 @@ print(f"Acceleration device: {device_accel}")
 # The two panels are expensive to recompute (10 leave-one-out models scored twice,
 # plus the context-dependent entropy of the whole MSA under two models), so the
 # arrays they are drawn from are cached. Delete the cache file to recompute them.
-PANEL_CACHE = CACHE_DIR / 'fig04_panel_data.npz'
+PANEL_CACHE = CACHE_DIR / 'fig04_panel_data_full_msa.npz'
 
 if PANEL_CACHE.is_file():
     print(f'Loading cached panel data from {PANEL_CACHE}')
     _cached = np.load(PANEL_CACHE, allow_pickle=True)
-    sampled_cde_means = list(_cached['sampled_cde_means'])
+    cde_means = list(_cached['cde_means'])
     mutability_order = list(_cached['mutability_order'])
     data_t1o = list(_cached['data_t1o'])
     data_hs = list(_cached['data_hs'])
@@ -156,7 +156,6 @@ else:
 
     mut_tokens = get_tokens("ACDEFGHIKLMNPQRSTVWY-")
     mut_data_path = NATURAL_MSA
-    mut_weights_path = NATURAL_WEIGHTS
     mut_model_paths = {
         "meDCA": MODEL_FILES["meDCA"],
         "eaDCA": MODEL_FILES["eaDCA"],
@@ -166,8 +165,6 @@ else:
     msa_enc_nat = torch.tensor(msa_enc_nat, device=device_cpu, dtype=torch.long)
     msa_oh_nat = one_hot(msa_enc_nat, num_classes=len(mut_tokens))
 
-    weights = torch.from_numpy(np.loadtxt(mut_weights_path)).float()
-    sampled_indices = torch.multinomial(weights / weights.sum(), num_samples=1000, replacement=True).cpu().numpy()
 
     mut_models = {
         name: load_params(str(path), tokens=mut_tokens, device=device_cpu, dtype=dtype)
@@ -181,7 +178,7 @@ else:
         CDE_mean_results[model_name] = compute_CDE_full_batch_fast(msa_oh_nat_accel, model).mean(-1)
 
     mutability_order = ["eaDCA", "meDCA"]
-    sampled_cde_means = [CDE_mean_results[name].cpu().numpy()[sampled_indices] for name in mutability_order]
+    cde_means = [CDE_mean_results[name].cpu().numpy() for name in mutability_order]
 
 
     # ============================================================================
@@ -259,7 +256,7 @@ else:
 
     np.savez(
         PANEL_CACHE,
-        sampled_cde_means=np.array(sampled_cde_means, dtype=object),
+        cde_means=np.array(cde_means, dtype=object),
         mutability_order=np.array(mutability_order),
         data_t1o=np.array(data_t1o, dtype=object),
         data_hs=np.array(data_hs, dtype=object),
@@ -282,7 +279,7 @@ else:
 
 def plot_mutability_violin(ax):
     sns.violinplot(
-        data=sampled_cde_means,
+        data=cde_means,
         inner="box",
         palette=[colors[name] for name in mutability_order],
         ax=ax,
