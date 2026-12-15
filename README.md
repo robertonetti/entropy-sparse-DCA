@@ -39,8 +39,7 @@ respectively. The Figure S7 log records mixing times of 961, 3,157, 5,631 and
 
 ## Restore large inputs and regenerate figures
 
-Use the version-matched `entropy-sparse-dca-data-v2.0.1.zip` from the archived
-release. Verify it against the release's accompanying `SHA256SUMS`, then unpack
+Use the version-matched `entropy-sparse-dca-data-v2.0.1.zip` from [Zenodo v2.0.1](https://doi.org/10.5281/zenodo.25249675). Verify it against the release's accompanying `SHA256SUMS`, then unpack
 it into the repository root:
 
 ```sh
@@ -96,5 +95,4 @@ and randomized PCA can vary between runs.
   reads, original experimental design-selection pools and a complete record
   of all upstream DCA training runs are outside the archived inputs.
 
-Use [CITATION.cff](CITATION.cff) for the software citation. The version-specific
-archive DOI can be added once the release is registered.
+Use [CITATION.cff](CITATION.cff) for the software citation. The archived release is available at [DOI 10.5281/zenodo.25249675](https://doi.org/10.5281/zenodo.25249675).
